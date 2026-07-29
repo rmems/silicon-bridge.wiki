@@ -1,5 +1,9 @@
 # Boundary Matrix
 
+![Wiki hero](assets/hero-16x9.jpg)
+
+*Generated with Grok Build: Grok 4.5 · xAI Imagine (`/imagine`)*
+
 Canonical doc: [`docs/boundary-matrix.md`](https://github.com/Limen-Neural/silicon-bridge/blob/main/docs/boundary-matrix.md)  
 Tracking: GitHub #3 / #18, Linear LIM-306 / LIM-589.
 

@@ -1,5 +1,9 @@
 # UART Bridge
 
+![Wiki hero](assets/hero-16x9.jpg)
+
+*Generated with Grok Build: Grok 4.5 · xAI Imagine (`/imagine`)*
+
 Feature: **`uart`**. Module: `src/fpga_bridge.rs`. Depends on `serialport`.
 
 ## SiliconBridge v3.0 (16 neurons)

@@ -1,5 +1,9 @@
 # Mem Files
 
+![Wiki hero](assets/hero-16x9.jpg)
+
+*Generated with Grok Build: Grok 4.5 · xAI Imagine (`/imagine`)*
+
 Produced by `MemFileWriter::write_mem_files` / `export_to_mem_files`.
 
 | File | Content |
