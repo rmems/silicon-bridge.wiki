@@ -2,38 +2,44 @@
 
 ![Wiki hero](assets/hero-16x9.jpg)
 
-*Generated with Grok Build: Grok 4.5 · xAI Imagine (`/imagine`)*
-
-`src/fpga_metrics.rs`
+`src/fpga_metrics.rs` — Vivado report parser for CI/CD gating.
 
 ```rust
 pub struct FpgaMetrics {
-    pub wns_ns: f32,           // Worst Negative Slack
-    pub lut_utilization: f32,  // reserved; always 0.0 today
+    pub wns_ns: f32,           // Worst Negative Slack (ns); <0 = violation, >0 = margin
+    pub tns_ns: f32,           // Total Negative Slack (ns); 0.0 when met — or when no TNS column exists
+    pub lut_utilization: f32,  // LUT resource utilization, 0.0–1.0
     pub synthesis_ok: bool,
 }
 ```
 
-## WNS parsing
+## Parsing
 
-`parse_from_report(text)` finds the `WNS(ns)` header line, then parses the first token of the next non-empty data row.
+| Method | Source | Notes |
+|--------|--------|-------|
+| `parse_from_report(text)` | `WNS(ns)` column of a timing summary | Skips the rule-of-dashes row Vivado prints under the headers; `None` if unrecognized |
+| `parse_tns_from_report(text)` | `TNS(ns)` data row of the timing summary | Unit-tested; absent column degrades to `0.0` |
+| `parse_lut_utilization(text)` | `report_utilization` output | Missing values degrade to `0.0` |
+| `load_from_project()` | Default project report path | e.g. `.../impl_1/Basys3_Top_timing_summary_routed.rpt` |
+| `load_from_path(path)` | Arbitrary report file | |
+| `load_from_reports(...)` | Timing + utilization reports together | |
 
-| WNS | Meaning |
-|-----|---------|
-| **&lt; 0** | Timing violation |
-| **&gt; 0** | Timing margin |
+`tns_ns` is `#[serde(default)]`, so metrics serialized before the field existed still deserialize. Code outside the crate constructing `FpgaMetrics` as a struct literal must add `tns_ns` (or `..Default::default()`).
 
-## Loaders
+## Example
 
-| Method | Path |
-|--------|------|
-| `load_from_project()` | `fpga-project/ship_ssn_logic.runs/impl_1/Basys3_Top_timing_summary_routed.rpt` |
-| `load_from_path(path)` | Arbitrary report file |
+```rust
+use silicon_bridge::FpgaMetrics;
 
-Both set `lut_utilization = 0.0` and `synthesis_ok = true` when WNS parses. **TNS is not parsed.** Do not treat LUT % or TNS as enforced gates yet (see boundary matrix).
+let report = "WNS(ns)      TNS(ns)\n-------      -------\n  2.345        0.000\n";
+assert_eq!(FpgaMetrics::parse_from_report(report), Some(2.345));
+```
+
+## Related
+
+- [CI and Quality](CI-and-Quality) (metrics in the pipeline)
+- [Boundary Matrix](Boundary-Matrix)
 
 ---
 
-*Last updated: July 29, 2026*
-*Updated by: Grok Build: Grok 4.5*
-*Package tip reference: `de069cd` (main)*
+*Last updated: September 16, 2026 · package tip `bf5b20d` (main)*

@@ -2,20 +2,17 @@
 
 ![Wiki hero](assets/hero-16x9.jpg)
 
-*Generated with Grok Build: Grok 4.5 · xAI Imagine (`/imagine`)*
-
 | Repo | Role |
 |------|------|
-| **silicon-bridge** (this) | Host Q8.8 export, UART, WNS metrics |
-| **[silicon-hdl](https://github.com/Limen-Neural/silicon-hdl)** | SystemVerilog core / WeightRam / NeuronParamRam / Basys3 |
-| **[nir-rs](https://github.com/Limen-Neural/nir-rs)** | NIR IR (future consumer, not dep yet) |
-| **neuromod** | SNN dynamics |
-| **brainstem-daemon** | Headless runtime host |
+| **silicon-bridge** (this) | Host Q8.8 export, UART codecs/transport, WNS/TNS/LUT metrics |
+| **[silicon-hdl](https://github.com/rmems/silicon-hdl)** | SystemVerilog core / `WeightRam` / signed-RAM contract; golden-contract partner (vendored `WeightRam` at `d45163f` for Icarus evidence) |
+| **[nir-rs](https://github.com/Limen-Neural/nir-rs)** | NIR IR (future consumer, not a dependency — do not reimplement HDF5 decode here) |
+| **neuromod** | SNN dynamics (trains/produces the floats this crate exports) |
+| **brainstem-daemon** | Headless runtime host (may *use* this library; this crate is not a daemon) |
 | **limbic-critic** | Reward modulators |
-| **SynapticDistill.jl** | Julia training / distillation (related Q8.8 path) |
 | **axon-encoder** / **engram-parser** | Sensory / MoE extract |
 
-Prefer **silicon-hdl** over legacy “Spikenaut-Hardware” naming in new docs.
+All repo links point at the current owner (`rmems` / `Limen-Neural` post-transfer). Prefer **silicon-hdl** over legacy "Spikenaut-Hardware" naming in new docs.
 
 ## Related
 
@@ -24,6 +21,4 @@ Prefer **silicon-hdl** over legacy “Spikenaut-Hardware” naming in new docs.
 
 ---
 
-*Last updated: July 29, 2026*
-*Updated by: Grok Build: Grok 4.5*
-*Package tip reference: `de069cd` (main)*
+*Last updated: September 16, 2026 · package tip `bf5b20d` (main)*
