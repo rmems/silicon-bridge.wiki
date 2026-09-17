@@ -4,7 +4,7 @@
 
 ## Install
 
-`0.3.0` is the publish-ready tree (`[package].version = "0.3.0"`, `rust-version = "1.88.0"`). Registry publication is a separately authorized human `cargo publish` after the 0.3.0 tree lands — until then the versioned snippet below and git/path pins from the README are the install paths:
+`0.3.0` is published on [crates.io](https://crates.io/crates/silicon-bridge) (2026-09-17). Install from the registry — the git/path pins below are for unreleased `main`:
 
 ```toml
 [dependencies]
@@ -14,6 +14,12 @@ silicon-bridge = "0.3.0"
 
 # Optional UART I/O (pulls in `serialport`; libudev needed on Linux):
 # silicon-bridge = { version = "0.3.0", features = ["uart"] }
+```
+
+or:
+
+```bash
+cargo add silicon-bridge
 ```
 
 Needs Rust ≥ 1.88.0 (edition 2024 + `if`/`let` chains); CI builds on stable, and the 0.3.0 candidate was also checked on `rustc 1.98.1`.

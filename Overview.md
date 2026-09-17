@@ -2,7 +2,7 @@
 
 ![Wiki hero](assets/hero-16x9.jpg)
 
-Wiki map for **rmems/silicon-bridge**, grounded in package `main` @ `bf5b20d` (0.3.0 publish-ready).
+Wiki map for **rmems/silicon-bridge**, grounded in package `main` @ `bf5b20d` (0.3.0, published on crates.io 2026-09-17).
 
 silicon-bridge is a host-side **deployment** layer for SNN-on-FPGA work: trained floats in, signed Q8.8 `.mem` images and a Vivado-readable manifest out, plus an optional blocking UART bridge for live stimulus/spike exchange and a timing-report parser for CI gating. It is general-purpose: the default export path (`generic-dense-q88`) carries no project branding, no declared timing, and no stdout — Spikenaut-v2-compatible writers remain available as explicit opt-ins.
 
