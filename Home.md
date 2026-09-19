@@ -1,5 +1,7 @@
 # silicon-bridge
 
+[![DeepWiki](https://deepwiki.com/badge.svg)](https://app.devin.ai/org/your-organization-d33af45a/wiki/rmems/silicon-bridge?branch=main)
+
 ![Wiki hero](assets/hero-16x9.jpg)
 
 **Deploy spiking neural networks to FPGAs: Q8.8 fixed-point export, optional UART spike I/O, and Vivado timing-report parsing for CI gating.**
