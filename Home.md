@@ -1,27 +1,46 @@
 # silicon-bridge
 
-[![DeepWiki](https://deepwiki.com/badge.svg)](https://app.devin.ai/org/your-organization-d33af45a/wiki/rmems/silicon-bridge?branch=main)
+![Banner](images/banner.jpg)
 
-![Wiki hero](assets/hero-16x9.jpg)
+[![DeepWiki](https://deepwiki.com/badge.svg)](https://app.devin.ai/org/your-organization-d33af45a/wiki/rmems/silicon-bridge?branch=main)
 
 **Deploy spiking neural networks to FPGAs: Q8.8 fixed-point export, optional UART spike I/O, and Vivado timing-report parsing for CI gating.**
 
-**Version:** 0.3.0 (published [crates.io](https://crates.io/crates/silicon-bridge), 2026-09-17) | **Edition:** 2024 | **rust-version:** 1.88.0 | **License:** MIT OR Apache-2.0
+| | |
+|--|--|
+| **Version (main)** | **0.3.1** candidate (`Cargo.toml`), **not published** |
+| **crates.io** | **0.3.0** is live (published 2026-09-17 12:16 PM CT from `bf5b20d`); [crates.io](https://crates.io/crates/silicon-bridge) · [docs.rs](https://docs.rs/silicon-bridge/0.3.0) |
+| **Tip (main)** | `09b6278` |
+| **MSRV** | 1.88.0 (enforced by a dedicated CI job) · **Edition** 2024 |
+| **Features** | default: none · `uart` (`serialport` 4.3) · `nir` (`nir-rs = 0.4.4`) |
+| **License** | MIT OR Apache-2.0 |
+| **Repo** | https://github.com/rmems/silicon-bridge |
 
-The Rust-side bridge between trained SNN parameters and FPGA hardware. Bring your own trained `f32` parameters — this crate does not train a network — and it exports them as signed two's-complement Q8.8 `.mem` images for Vivado/Quartus `$readmemh`, provides an optional synchronous UART bridge for host↔FPGA stimulus/spike exchange, and parses Vivado timing reports for CI gating. It is a general-purpose deployment layer for any SNN-to-FPGA workflow.
+> [!IMPORTANT]
+> **Wiki refreshed to main @ `09b6278` (0.3.1 candidate).** Everything below that is newer than `bf5b20d` is **on `main` only**, not in the crates.io 0.3.0 tarball. Code always wins over DeepWiki/Notion.
+> - **UART v4 codec (#96)** — new public module `fpga_codec_v4`: an opt-in, host-only frame with version byte `0x04`, a payload length, a caller-chosen `u32` request id, and a CRC-16/CCITT-FALSE trailer (`encode_request_v4` / `decode_response_v4`). **Not compatible with current Basys 3 SiliconBridge v3.0 firmware**, and `FpgaBridge` does not use it. See [UART Bridge](UART-Bridge).
+> - **Ping latch recovery (#94)** — a successful `FpgaBridge::recover()` now restores the `ping` activity latch (`is_active()` back to `true`), so a failed `ping` no longer bricks the handle. Recovery still never resends.
+> - **Pinned silicon-hdl v3 profile (#86) + custom contracts (#88)** — `ExportConfig::silicon_hdl_v3()` (16 in / 16 hidden / 3 classes, adds `hdl_readout_neuron_major.mem`) and `ExportContract::custom` + `ExportConfig::from_contract`. `ExportReport::profile` is now a `String`. See [Host-HDL Contract](Host-HDL-Contract) and [Parameter Export](Parameter-Export).
+> - **Basys 3 UART publish gate (#95, issue #84)** — `docs/hardware-smoke-note.md`, `scripts/smoke-hardware-uart.sh`, `examples/uart_host_smoke.rs`. The smoke note is still **not recorded**, so publishing 0.3.1 is on hold. See [Release Readiness](Release-Readiness).
+> - **CI** — continuous **MSRV 1.88.0** job (#97); new `quality.yml` with Codecov + Qlty coverage (OIDC) and Codacy (only when a token is set) (#89). See [CI and Quality](CI-and-Quality).
+> - **Deps** — `nir-rs` `=0.4.3` → `=0.4.4` (optional `nir` feature, re-exported as `silicon_bridge::nir`); dev-dep `sha2` 0.10 → 0.11. Repo tooling only: CodeRabbit config, Amp orb setup script, `CLAUDE.md` loaded from `AGENTS.md`.
+
+The Rust-side bridge between trained SNN parameters and FPGA hardware. You bring trained `f32` parameters (this crate does not train a network). It exports them as signed two's-complement Q8.8 `.mem` images for Vivado/Quartus `$readmemh`, provides an optional synchronous UART bridge for host↔FPGA stimulus/spike exchange, and parses Vivado timing reports for CI gating.
 
 ## Features
 
 | Area | Capability |
 |------|------------|
-| Export profiles | `ExportConfig` — default **generic-dense-q88** path (framework-agnostic); opt-in Spikenaut compatibility profiles |
-| Checked export | `CheckedParameterExport::try_export` with typed `ParameterShapeError`; ragged rows rejected, never silently written |
+| Export profiles | `ExportConfig`: default **generic-dense-q88**, caller-defined `ExportContract::custom`, required-readout, pinned **silicon-hdl v3**, legacy Spikenaut-v2 |
+| Checked export | `CheckedParameterExport::try_export` with typed `ParameterShapeError`; ragged rows are rejected, never silently written |
 | Export traits | `FixedPointEncode`, `ParameterExport` (legacy), `MemFileWriter` (Spikenaut-v2 compatibility writer) |
 | Default exporter | `FpgaParameterExporter` → signed Q8.8 `i16` + `.mem` + JSON metadata |
 | Helpers | `encode_q88_signed_full`, `encode_q88_signed` (UART), `encode_q88_unsigned` (in-memory only), `q88_to_f32`, `q88_signed_to_f32`, `format_q88_hex` |
-| UART (`uart` feature) | Codecs (`DenseQ88Layout`, `encode_stimuli`, `decode_response`) split from transport (`FpgaBridge`, `SerialConfig`, explicit baud/timeout) |
-| Metrics | `FpgaMetrics` — WNS and TNS from Vivado timing summaries, LUT utilization from `report_utilization` |
-| Quality | Golden Rust→HDL contracts with Icarus evidence, property + fuzz coverage, multi-OS CI |
+| UART codecs (no feature) | v3/dense: `DenseQ88Layout`, `encode_stimuli`, `decode_response` · v4: `encode_request_v4`, `decode_response_v4`, `crc16_ccitt_false` |
+| UART transport (`uart`) | `FpgaBridge`, `SerialConfig`, explicit port/baud/timeout, `recover` / `ping` latches |
+| NIR interop (`nir`) | `silicon_bridge::nir` re-export of `nir-rs` types; no HDF5 graph I/O here |
+| Metrics | `FpgaMetrics`: WNS and TNS from Vivado timing summaries, LUT utilization from `report_utilization` |
+| Quality | Golden Rust→HDL and UART v3/v4 contracts, property + fuzz coverage, multi-OS CI + MSRV job, coverage uploads |
 
 ## Start Here
 
@@ -29,16 +48,18 @@ The Rust-side bridge between trained SNN parameters and FPGA hardware. Bring you
 |------|-------------|
 | [Getting Started](Getting-Started) | Install, export, UART |
 | [Overview](Overview) | Wiki map |
-| [Project Structure](Project-Structure) | Modules and features |
-| [Architecture](Architecture) | Placement in the stack |
+| [Project Structure](Project-Structure) | Modules, features, `build.rs` |
+| [Architecture](Architecture) | Layers and data flows (Mermaid) |
 | [Q8.8 Format](Q8.8-Format) | Signed fixed-point encoding |
-| [Parameter Export](Parameter-Export) | Profiles, traits, exporter |
+| [Parameter Export](Parameter-Export) | Profiles, contracts, traits, exporter |
+| [Host-HDL Contract](Host-HDL-Contract) | Pinned silicon-hdl v3 profile |
 | [Mem Files](Mem-Files) | Vivado `$readmemh` layout |
-| [UART Bridge](UART-Bridge) | Codecs, transport, ports |
+| [UART Bridge](UART-Bridge) | v3/dense codecs, v4 codec, transport, ports |
 | [FPGA Metrics](FPGA-Metrics) | WNS/TNS/LUT parsing |
-| [Boundary Matrix](Boundary-Matrix) | Owns vs siblings |
+| [Boundary Matrix](Boundary-Matrix) | What this crate owns vs siblings |
 | [Testing](Testing) | Golden contracts, fuzz, property |
-| [CI and Quality](CI-and-Quality) | GitHub Actions, DeepSource |
+| [CI and Quality](CI-and-Quality) | GitHub Actions, MSRV, coverage, DeepSource |
+| [Release Readiness](Release-Readiness) | Publish checklist, Basys 3 hardware gate |
 | [Ecosystem](Ecosystem) | Related repos |
 | [Glossary](Glossary) | Terms |
 
@@ -53,12 +74,12 @@ let exporter = FpgaParameterExporter::from_params(
     vec![0.9; 4],                        // decay (N)
 );
 
-// Default public disk path: generic-dense-q88 — no project tag, no invented
+// Default public disk path: generic-dense-q88. No project tag, no invented
 // timing, no stdout. Validates first; a ragged matrix returns an error.
 let report = exporter.write_generic("fpga_output")?;
 ```
 
-Runnable offline copies live in [`examples/`](https://github.com/rmems/silicon-bridge/tree/main/examples) (no FPGA, no serial device).
+Runnable offline copies live in [`examples/`](https://github.com/rmems/silicon-bridge/tree/main/examples) (no FPGA, no serial device). The one exception is `uart_host_smoke`, which opens an explicit serial port with `--features uart`.
 
 ## License
 
@@ -66,4 +87,4 @@ Dual-licensed under MIT or Apache-2.0 at your option.
 
 ---
 
-*Last updated: September 17, 2026 · package tip `bf5b20d` (main) · 0.3.0 published on crates.io*
+*Last updated: October 14, 2026 · main tip `09b6278` (0.3.1 candidate) · crates.io 0.3.0 = `bf5b20d` · Wiki Keeper (Grok Bot)*

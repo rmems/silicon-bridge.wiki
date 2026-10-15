@@ -16,10 +16,11 @@ Canonical doc: [`docs/boundary-matrix.md`](https://github.com/rmems/silicon-brid
 | **Deployment** | **silicon-bridge** |
 | Hardware RTL | **silicon-hdl** |
 
-## Crate boundaries (verified against 0.3.0)
+## Crate boundaries (verified against main `09b6278`)
 
 - **Export profiles** (`export_profile.rs`) are a configuration layer on top of `CheckedParameterExport` and `Q88Encoding` — not a plugin or tensor-serialization framework. ASCII `.mem` word order is independent of UART frame byte order; there is no endianness switch for text hex.
-- **UART codecs** (`fpga_codec.rs`) are `serialport`-free and do not depend on the transport; transport (`fpga_bridge.rs`) depends on codecs + `serialport`. Host codecs are **example layouts with golden-byte evidence**, not reconfiguration of FPGA firmware.
+- **UART codecs** (`fpga_codec.rs`, and the v4 `fpga_codec_v4.rs`) are `serialport`-free and do not depend on the transport; transport (`fpga_bridge.rs`) depends on codecs + `serialport` and drives v3/dense only. Host codecs are **example layouts with golden-byte evidence**, not reconfiguration of FPGA firmware. v4 has no matching pinned silicon-hdl firmware yet.
+- **Compatibility profiles**: the silicon-hdl v3 profile pins one silicon-hdl revision (`d45163f`) and fixed dimensions; it is not a general silicon-hdl compatibility claim. Custom contracts let downstream HDL define their own ids and files without inheriting Spikenaut or silicon-hdl metadata.
 - **Metrics** (`fpga_metrics.rs`) parse report text only; they do not run synthesis.
 - Only dense row-major flattening is implemented (`MatrixFlattening`); other layouts are rejected (`ExportError::UnsupportedFlattening`).
 
@@ -29,7 +30,7 @@ Canonical doc: [`docs/boundary-matrix.md`](https://github.com/rmems/silicon-brid
 - Vendoring silicon-hdl RTL
 - Full neuromod simulation pull solely to re-export dynamics
 - Secrets / machine-local paths
-- Reimplementing NIR HDF5 (use nir-rs later)
+- Reimplementing NIR HDF5 (the optional `nir` feature only re-exports `nir-rs` types)
 - Silent saturation or silent tag redefinition: checked export rejects rather than writes bad data, and the corrected signed-output profile is **not** a silent redefinition of `Spikenaut-v2`
 
 ## Sibling rules of thumb
@@ -45,4 +46,4 @@ Canonical doc: [`docs/boundary-matrix.md`](https://github.com/rmems/silicon-brid
 
 ---
 
-*Last updated: September 16, 2026 · package tip `bf5b20d` (main)*
+*Last updated: October 14, 2026 · main tip `09b6278` (0.3.1 candidate) · Wiki Keeper (Grok Bot)*

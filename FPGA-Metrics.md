@@ -2,7 +2,7 @@
 
 ![Wiki hero](assets/hero-16x9.jpg)
 
-`src/fpga_metrics.rs` — Vivado report parser for CI/CD gating.
+`src/fpga_metrics.rs`: Vivado report parser for CI/CD gating. Unchanged between crates.io 0.3.0 (`bf5b20d`) and main `09b6278`.
 
 ```rust
 pub struct FpgaMetrics {
@@ -42,4 +42,4 @@ assert_eq!(FpgaMetrics::parse_from_report(report), Some(2.345));
 
 ---
 
-*Last updated: September 16, 2026 · package tip `bf5b20d` (main)*
+*Last updated: October 14, 2026 · main tip `09b6278` (0.3.1 candidate) · Wiki Keeper (Grok Bot)*

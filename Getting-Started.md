@@ -4,25 +4,29 @@
 
 ## Install
 
-`0.3.0` is published on [crates.io](https://crates.io/crates/silicon-bridge) (2026-09-17). Install from the registry — the git/path pins below are for unreleased `main`:
+**crates.io 0.3.0** is live (published 2026-09-17, built from `bf5b20d`). **`main` is the unpublished 0.3.1 candidate** with newer APIs (silicon-hdl v3 profile, custom contracts, `nir` feature, UART v4 codec, ping-latch recovery). Pick by what you need:
 
 ```toml
 [dependencies]
+# Registry release (no v4 codec / custom contracts / silicon_hdl_v3 / nir):
 silicon-bridge = "0.3.0"
+
+# Current main (0.3.1 candidate), as the in-repo README recommends:
+# silicon-bridge = { git = "https://github.com/rmems/silicon-bridge" }
 # silicon-bridge = { git = "https://github.com/rmems/silicon-bridge", rev = "<commit>" }
 # silicon-bridge = { path = "../silicon-bridge" }
 
-# Optional UART I/O (pulls in `serialport`; libudev needed on Linux):
-# silicon-bridge = { version = "0.3.0", features = ["uart"] }
+# Optional UART I/O (pulls in `serialport`; libudev needed on Linux to enumerate):
+# silicon-bridge = { git = "https://github.com/rmems/silicon-bridge", features = ["uart"] }
+
+# Optional NIR type interop (main only; re-exports nir-rs = 0.4.4 as silicon_bridge::nir):
+# silicon-bridge = { git = "https://github.com/rmems/silicon-bridge", features = ["nir"] }
 ```
 
-or:
+Needs Rust ≥ 1.88.0 (edition 2024 + `if`/`let` chains), enforced by a CI MSRV job. The `nir` feature needs a newer toolchain because `nir-rs` declares a higher MSRV.
 
-```bash
-cargo add silicon-bridge
-```
-
-Needs Rust ≥ 1.88.0 (edition 2024 + `if`/`let` chains); CI builds on stable, and the 0.3.0 candidate was also checked on `rustc 1.98.1`.
+> [!NOTE]
+> The in-repo README and crate rustdoc on `main` still say "not published on crates.io". The registry disagrees for 0.3.0 (see [Release Readiness](Release-Readiness)). Code-level APIs on this wiki follow `main`.
 
 ## Export parameters (generic path first)
 
@@ -72,6 +76,7 @@ use silicon_bridge::{FpgaBridge, SerialConfig};
 let config = SerialConfig::defaults(); // 115200 baud, 100 ms
 let mut bridge = FpgaBridge::open_with_config("/dev/ttyUSB0", config)?;
 let response = bridge.exchange(&layout, &stimuli)?; // StimulusResponse
+// After a failed exchange or ping: bridge.recover()? clears buffers and both latches (main, #94).
 ```
 
 `FpgaBridge::new()` is a **legacy** probe helper (enumerates USB-serial-looking names, falls back to `/dev/ttyUSB0..2`); `process_stimuli` is the legacy pad/truncate wrapper. Port discovery is cross-platform (`ttyUSB*`/`ttyACM*` Linux, `cu.usb*`/`tty.usb*` macOS, `COM*` Windows) but any caller-selected path opens as-is.
@@ -84,7 +89,7 @@ cargo run --example dense_codec          # host codec only; never opens a port
 cargo run --example spikenaut_profile_export  # opt-in Spikenaut-v2 bundle + signed readout
 ```
 
-All three run offline: no FPGA, no serial device, no sibling checkouts.
+All three run offline: no FPGA, no serial device, no sibling checkouts. `uart_host_smoke` (main, `--features uart`) is the exception: it opens an explicit serial port for the Basys 3 hardware gate. See [Release Readiness](Release-Readiness).
 
 ## Develop
 
@@ -93,6 +98,7 @@ cargo fmt --check
 cargo clippy --all-targets -- -D warnings
 cargo test
 cargo test --features uart          # + serialport-backed bridge tests
+cargo check --features nir          # nir re-export (newer toolchain)
 cargo doc --no-deps --features uart # docs.rs-equivalent (RUSTDOCFLAGS=-D warnings)
 ```
 
@@ -105,4 +111,4 @@ cargo doc --no-deps --features uart # docs.rs-equivalent (RUSTDOCFLAGS=-D warnin
 
 ---
 
-*Last updated: September 16, 2026 · package tip `bf5b20d` (main)*
+*Last updated: October 14, 2026 · main tip `09b6278` (0.3.1 candidate) · Wiki Keeper (Grok Bot)*

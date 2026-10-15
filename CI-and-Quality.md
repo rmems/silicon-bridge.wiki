@@ -2,29 +2,43 @@
 
 ![Wiki hero](assets/hero-16x9.jpg)
 
-## GitHub Actions (`ci.yml`)
+Two workflows run on every `push` to `main` and every `pull_request`. There is **no `branches` filter on PRs**, so stacked PRs are built too. All third-party actions are pinned by commit SHA, and checkouts use `persist-credentials: false`.
 
-Triggers: `push` to `main` (post-merge) and all `pull_request`s — **no `branches` filter on PRs**, so stacked PRs are built too (a stacked change can no longer reach `main` having never been built).
+## `ci.yml`
 
 | Job | Runs on | Steps |
 |-----|---------|-------|
-| **fmt** | ubuntu-latest | `cargo fmt --check` (+ fuzz-target manifest) |
-| **test** | ubuntu, macOS, **Windows** | Default features (no `uart`): clippy `-D warnings`, build, `cargo test` |
-| **uart** | ubuntu-latest | `libudev-dev` install, then **all features**: clippy, `cargo check --features uart`, `cargo test --all-features`, `cargo doc --no-deps --features uart` with `RUSTDOCFLAGS=-D warnings` |
-| **fuzz-build** | ubuntu-latest (nightly) | `cargo +nightly fuzz build --dev --sanitizer none` — compile libFuzzer targets only |
+| **msrv** (1.88.0) | ubuntu-latest | Toolchain pinned to `1.88.0` and verified with `rustc --version`; `libudev-dev`; `cargo check --all-targets`, `cargo test`, then the same with `--features uart`. **No `nir`** (#97) |
+| **fmt** | ubuntu-latest | `cargo fmt --check` + the fuzz manifest |
+| **test** | ubuntu, macOS, **Windows** (`fail-fast: false`) | Default features: clippy `-D warnings`, build, `cargo test` |
+| **uart** | ubuntu-latest | `libudev-dev`, then **all features** (incl. `nir`): clippy, `cargo check --features uart`, `cargo test --all-features`, `cargo test --all-features --examples`, `cargo doc --no-deps --features uart` with `RUSTDOCFLAGS=-D warnings` |
+| **fuzz-build** | ubuntu-latest (nightly) | `cargo +nightly fuzz build --dev --sanitizer none`: compile only |
 
-`persist-credentials: false` on checkout. `project-hardware.yml` syncs open/closed issues to the **rmems** Hardware project board and fails soft without a token. Dependabot covers **cargo** and **GitHub Actions** (grouped, capped).
+### MSRV policy (#97)
 
-## DeepSource
+`rust-version = "1.88.0"` is a language floor (edition 2024 + `if`/`let` chains), not a "track latest stable" pin. The dedicated `msrv` job keeps it from drifting. The moving `stable` lane is separate. The optional `nir` feature is excluded from the MSRV job because `nir-rs` declares a higher MSRV; it is validated on stable only. Raising MSRV needs an explicit decision plus `Cargo.toml`, README, `docs/release-readiness.md`, and a CHANGELOG **Changed** entry.
 
-Analyzers: **rust** and **secrets** (`.deepsource.toml`). Qodana is gone (Cloud membership expired — removed from all repos). Codacy config (`exclude_patterns`) remains in-tree.
+## `quality.yml` (#89)
+
+| Job | When | What |
+|---|---|---|
+| **coverage** | push + PR | `cargo llvm-cov --all-features --workspace --lcov` → `lcov.info`; upload to **Codecov** (OIDC; tokenless public path for forks; `continue-on-error` for Dependabot/fork PRs), **Qlty** (OIDC; skipped for forks and Dependabot), **Codacy** coverage only if `CODACY_PROJECT_TOKEN` is set |
+| **codacy-analysis** | push to `main` only | Codacy Analysis CLI, only if `CODACY_PROJECT_TOKEN` is set |
+
+`.codecov.yml`: project status `target: auto`, `threshold: 1%`, patch status off, ignores `examples/**`, `fuzz/**`, `tests/**`. No long-lived Codecov or Qlty tokens are stored.
+
+## Other automation
+
+- `project-hardware.yml` syncs open/closed issues to the **rmems** Hardware project board and fails soft without a token.
+- Dependabot covers **cargo** and **GitHub Actions** (grouped). Recent bumps: `nir-rs` `=0.4.4`, `sha2` 0.11, codecov-action, `taiki-e/install-action`, `dtolnay/rust-toolchain`.
+- **DeepSource** analyzers: `rust` and `secrets` (`.deepsource.toml`). **Codacy** keeps repo exclusions in `.codacy.yml` (`AGENTS.md`, `REVIEW.md`, `CHANGELOG.md`).
+- Repo tooling, not crate features: `.coderabbit.yaml` (CodeRabbit "chill" auto-review with Rust path instructions: MSRV lane, `nir` exception, no `unsafe`, `uart` gating), `.agents/setup` (Amp orb setup script: apt deps, Rust stable + 1.88.0, `cargo check --all-targets --all-features`), `CLAUDE.md` loaded from `AGENTS.md`.
 
 ## Quality bar
 
-- Toolchain: GitHub Actions `stable`; language floor `rust-version = "1.88.0"` (validated on 1.88.0 and 1.98.1 for the 0.3.0 candidate)
 - `#![forbid(unsafe_code)]`, `#![deny(missing_docs)]`
-- Doc and unsafe conventions enforced by crate lints (#42); review checklist in `AGENTS.md`/`REVIEW.md` (no relative license links in rustdoc — they break on docs.rs; SPDX headers)
-- Release gating: `cargo package` allow-list (docs logo/agents files stay out; `docs/consumer.md`, `docs/export-profiles.md`, `examples/` ship), `scripts/smoke-packaged-consumer.sh` builds an out-of-tree crate against the package
+- Review checklist in `AGENTS.md` / `REVIEW.md` (no relative license links in rustdoc, which break on docs.rs; SPDX headers)
+- Release gating: `cargo package` allow-list (`docs/consumer.md`, `export-profiles.md`, `hardware-smoke-note.md`, `host-hdl-contract.md`, `uart-v4-protocol.md`, `release-readiness.md`, and `examples/` ship; `docs/logo.png` and agent files stay out); `scripts/smoke-packaged-consumer.sh` builds an out-of-tree crate against the package. See [Release Readiness](Release-Readiness)
 
 ## Local bar
 
@@ -33,13 +47,15 @@ cargo fmt --check
 cargo clippy --all-targets -- -D warnings
 cargo test
 cargo test --features uart
+cargo check --features nir
 ```
 
 ## Related
 
 - [Project Structure](Project-Structure)
 - [Testing](Testing)
+- [Release Readiness](Release-Readiness)
 
 ---
 
-*Last updated: September 16, 2026 · package tip `bf5b20d` (main)*
+*Last updated: October 14, 2026 · main tip `09b6278` (0.3.1 candidate) · Wiki Keeper (Grok Bot)*
