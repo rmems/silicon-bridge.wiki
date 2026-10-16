@@ -24,7 +24,7 @@ This is the host-side **deployment** layer: encode, validate, file I/O, optional
 | UART v3/dense codecs | `fpga_codec.rs` | `DenseQ88Layout`, `encode_stimuli` / `decode_response`, **`serialport`-free** |
 | UART v4 codec | `fpga_codec_v4.rs` (`pub mod`) | Framed envelope + request id + CRC-16/CCITT-FALSE around the dense payload; host-only, **`serialport`-free** |
 | UART transport | `fpga_bridge.rs` (`uart` feature) | `serialport`-backed blocking I/O, explicit port config, recovery/ping latches; speaks v3/dense only |
-| Metrics | `fpga_metrics.rs` | Vivado timing-summary + utilization parsing for CI gates |
+| Metrics | `fpga_metrics.rs` | Vivado timing-summary + utilization parsing; `load_from_impl_run` / `AsRef<Path>` loaders (#122) |
 | NIR interop | `lib.rs` (`nir` feature) | `pub use nir_rs as nir`, type surface only |
 | Build provenance | `build.rs` | Sets `SILICON_BRIDGE_GIT_REV` (or `unknown`) for profiled export metadata |
 
@@ -84,10 +84,13 @@ While a latch is set, `exchange` returns `ExchangeError::NotActive` or `Exchange
 
 ```mermaid
 flowchart LR
-    T["Vivado timing summary<br/>(WNS/TNS columns)"] --> FM[FpgaMetrics]
-    U["report_utilization"] --> FM
+    D["impl_dir + top_module<br/>load_from_impl_run"] --> R["top_timing_summary_routed.rpt<br/>top_utilization_placed.rpt"]
+    P["AsRef Path loaders<br/>load_from_path / load_from_reports"] --> FM[FpgaMetrics]
+    R --> FM
     FM --> G["CI gate<br/>(WNS required; TNS/LUT 0.0 = not reported)"]
 ```
+
+`load_from_project()` (fixed Eagle-Lander `fpga-project/.../Basys3_Top_*.rpt` paths) was removed in #122; use `load_from_impl_run` or the `AsRef<Path>` loaders.
 
 ## Owns
 
@@ -119,4 +122,4 @@ flowchart LR
 
 ---
 
-*Last updated: October 14, 2026 · main tip `09b6278` (0.3.1 candidate) · Wiki Keeper (Grok Bot)*
+*Last updated: October 15, 2026 · main tip `710417f` (0.3.1 candidate) · Wiki Keeper (Grok Bot)*

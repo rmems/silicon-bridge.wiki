@@ -10,20 +10,21 @@
 |--|--|
 | **Version (main)** | **0.3.1** candidate (`Cargo.toml`), **not published** |
 | **crates.io** | **0.3.0** is live (published 2026-09-17 12:16 PM CT from `bf5b20d`); [crates.io](https://crates.io/crates/silicon-bridge) · [docs.rs](https://docs.rs/silicon-bridge/0.3.0) |
-| **Tip (main)** | `09b6278` |
+| **Tip (main)** | `710417f` |
 | **MSRV** | 1.88.0 (enforced by a dedicated CI job) · **Edition** 2024 |
-| **Features** | default: none · `uart` (`serialport` 4.3) · `nir` (`nir-rs = 0.4.4`) |
+| **Features** | default: none · `uart` (`serialport` 4.3) · `nir` (`nir-rs = 0.4.5`) |
 | **License** | MIT OR Apache-2.0 |
 | **Repo** | https://github.com/rmems/silicon-bridge |
 
 > [!IMPORTANT]
-> **Wiki refreshed to main @ `09b6278` (0.3.1 candidate).** Everything below that is newer than `bf5b20d` is **on `main` only**, not in the crates.io 0.3.0 tarball. Code always wins over DeepWiki/Notion.
+> **Wiki refreshed to main @ `710417f` (0.3.1 candidate).** Everything below that is newer than `bf5b20d` is **on `main` only**, not in the crates.io 0.3.0 tarball. Code always wins over DeepWiki/Notion.
+> - **FPGA metrics loaders (#122 / #105)** — `FpgaMetrics::load_from_project()` is **removed**. Use `load_from_impl_run(impl_dir, top_module)` (any Vivado impl run + top name) or `load_from_reports` / `load_from_path` with `impl AsRef<Path>` (Path/PathBuf, including non-UTF-8 on Linux). See [FPGA Metrics](FPGA-Metrics).
+> - **Deps (#117)** — optional `nir` feature pins `nir-rs = 0.4.5` (was `=0.4.4`); still re-exported as `silicon_bridge::nir`.
 > - **UART v4 codec (#96)** — new public module `fpga_codec_v4`: an opt-in, host-only frame with version byte `0x04`, a payload length, a caller-chosen `u32` request id, and a CRC-16/CCITT-FALSE trailer (`encode_request_v4` / `decode_response_v4`). **Not compatible with current Basys 3 SiliconBridge v3.0 firmware**, and `FpgaBridge` does not use it. See [UART Bridge](UART-Bridge).
 > - **Ping latch recovery (#94)** — a successful `FpgaBridge::recover()` now restores the `ping` activity latch (`is_active()` back to `true`), so a failed `ping` no longer bricks the handle. Recovery still never resends.
 > - **Pinned silicon-hdl v3 profile (#86) + custom contracts (#88)** — `ExportConfig::silicon_hdl_v3()` (16 in / 16 hidden / 3 classes, adds `hdl_readout_neuron_major.mem`) and `ExportContract::custom` + `ExportConfig::from_contract`. `ExportReport::profile` is now a `String`. See [Host-HDL Contract](Host-HDL-Contract) and [Parameter Export](Parameter-Export).
 > - **Basys 3 UART publish gate (#95, issue #84)** — `docs/hardware-smoke-note.md`, `scripts/smoke-hardware-uart.sh`, `examples/uart_host_smoke.rs`. The smoke note is still **not recorded**, so publishing 0.3.1 is on hold. See [Release Readiness](Release-Readiness).
-> - **CI** — continuous **MSRV 1.88.0** job (#97); new `quality.yml` with Codecov + Qlty coverage (OIDC) and Codacy (only when a token is set) (#89). See [CI and Quality](CI-and-Quality).
-> - **Deps** — `nir-rs` `=0.4.3` → `=0.4.4` (optional `nir` feature, re-exported as `silicon_bridge::nir`); dev-dep `sha2` 0.10 → 0.11. Repo tooling only: CodeRabbit config, Amp orb setup script, `CLAUDE.md` loaded from `AGENTS.md`.
+> - **CI** — continuous **MSRV 1.88.0** job (#97); `quality.yml` with Codecov + Qlty coverage (OIDC) and Codacy (only when a token is set) (#89). See [CI and Quality](CI-and-Quality).
 
 The Rust-side bridge between trained SNN parameters and FPGA hardware. You bring trained `f32` parameters (this crate does not train a network). It exports them as signed two's-complement Q8.8 `.mem` images for Vivado/Quartus `$readmemh`, provides an optional synchronous UART bridge for host↔FPGA stimulus/spike exchange, and parses Vivado timing reports for CI gating.
 
@@ -39,7 +40,7 @@ The Rust-side bridge between trained SNN parameters and FPGA hardware. You bring
 | UART codecs (no feature) | v3/dense: `DenseQ88Layout`, `encode_stimuli`, `decode_response` · v4: `encode_request_v4`, `decode_response_v4`, `crc16_ccitt_false` |
 | UART transport (`uart`) | `FpgaBridge`, `SerialConfig`, explicit port/baud/timeout, `recover` / `ping` latches |
 | NIR interop (`nir`) | `silicon_bridge::nir` re-export of `nir-rs` types; no HDF5 graph I/O here |
-| Metrics | `FpgaMetrics`: WNS and TNS from Vivado timing summaries, LUT utilization from `report_utilization` |
+| Metrics | `FpgaMetrics`: WNS/TNS + LUT; `load_from_impl_run` / `AsRef<Path>` loaders (#122) |
 | Quality | Golden Rust→HDL and UART v3/v4 contracts, property + fuzz coverage, multi-OS CI + MSRV job, coverage uploads |
 
 ## Start Here
@@ -87,4 +88,4 @@ Dual-licensed under MIT or Apache-2.0 at your option.
 
 ---
 
-*Last updated: October 14, 2026 · main tip `09b6278` (0.3.1 candidate) · crates.io 0.3.0 = `bf5b20d` · Wiki Keeper (Grok Bot)*
+*Last updated: October 15, 2026 · main tip `710417f` (0.3.1 candidate) · crates.io 0.3.0 = `bf5b20d` · Wiki Keeper (Grok Bot)*

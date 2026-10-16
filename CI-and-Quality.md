@@ -30,7 +30,7 @@ Two workflows run on every `push` to `main` and every `pull_request`. There is *
 ## Other automation
 
 - `project-hardware.yml` syncs open/closed issues to the **rmems** Hardware project board and fails soft without a token.
-- Dependabot covers **cargo** and **GitHub Actions** (grouped). Recent bumps: `nir-rs` `=0.4.4`, `sha2` 0.11, codecov-action, `taiki-e/install-action`, `dtolnay/rust-toolchain`.
+- Dependabot covers **cargo** and **GitHub Actions** (grouped). Recent bumps: `nir-rs` `=0.4.5` (#117), `sha2` 0.11, codecov-action, `taiki-e/install-action`, `dtolnay/rust-toolchain`.
 - **DeepSource** analyzers: `rust` and `secrets` (`.deepsource.toml`). **Codacy** keeps repo exclusions in `.codacy.yml` (`AGENTS.md`, `REVIEW.md`, `CHANGELOG.md`).
 - Repo tooling, not crate features: `.coderabbit.yaml` (CodeRabbit "chill" auto-review with Rust path instructions: MSRV lane, `nir` exception, no `unsafe`, `uart` gating), `.agents/setup` (Amp orb setup script: apt deps, Rust stable + 1.88.0, `cargo check --all-targets --all-features`), `CLAUDE.md` loaded from `AGENTS.md`.
 
@@ -58,4 +58,4 @@ cargo check --features nir
 
 ---
 
-*Last updated: October 14, 2026 · main tip `09b6278` (0.3.1 candidate) · Wiki Keeper (Grok Bot)*
+*Last updated: October 15, 2026 · main tip `710417f` (0.3.1 candidate) · Wiki Keeper (Grok Bot)*

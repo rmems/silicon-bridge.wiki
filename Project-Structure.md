@@ -55,7 +55,7 @@ silicon-bridge/
 |---------|---------|--------|
 | *(none)* | yes | Export profiles/contracts, Q8.8 codecs, UART v3/dense + v4 codecs, metrics |
 | `uart` | off | `FpgaBridge`, `SerialConfig`, `find_fpga_ports`, `list_serial_ports` via `serialport` |
-| `nir` | off | `pub use nir_rs as nir` (`nir-rs = 0.4.4`, `default-features = false`); type surface only, no HDF5 I/O; higher MSRV than the crate |
+| `nir` | off | `pub use nir_rs as nir` (`nir-rs = 0.4.5`, `default-features = false`); type surface only, no HDF5 I/O; higher MSRV than the crate |
 
 ## Dependencies
 
@@ -64,7 +64,7 @@ silicon-bridge/
 | `serde` / `serde_json` | Parameter metadata JSON |
 | `chrono` | Export timestamps (legacy Spikenaut-v2 path) |
 | `serialport` 4.3 (opt) | UART transport only |
-| `nir-rs` `=0.4.4` (opt) | NIR type interop (`nir` feature) |
+| `nir-rs` `=0.4.5` (opt) | NIR type interop (`nir` feature) |
 | `tempfile` 3.10, `sha2` 0.11, `proptest` 1.7 (dev) | Tests |
 
 No domain or simulation stacks. No unsafe code.
@@ -84,4 +84,4 @@ Four named profiles: `dev` (fast iteration), `test` (`opt-level 1`, inherits dev
 
 ---
 
-*Last updated: October 14, 2026 · main tip `09b6278` (0.3.1 candidate) · Wiki Keeper (Grok Bot)*
+*Last updated: October 15, 2026 · main tip `710417f` (0.3.1 candidate) · Wiki Keeper (Grok Bot)*

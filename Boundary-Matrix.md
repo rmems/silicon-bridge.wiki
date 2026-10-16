@@ -16,12 +16,12 @@ Canonical doc: [`docs/boundary-matrix.md`](https://github.com/rmems/silicon-brid
 | **Deployment** | **silicon-bridge** |
 | Hardware RTL | **silicon-hdl** |
 
-## Crate boundaries (verified against main `09b6278`)
+## Crate boundaries (verified against main `710417f`)
 
 - **Export profiles** (`export_profile.rs`) are a configuration layer on top of `CheckedParameterExport` and `Q88Encoding` — not a plugin or tensor-serialization framework. ASCII `.mem` word order is independent of UART frame byte order; there is no endianness switch for text hex.
 - **UART codecs** (`fpga_codec.rs`, and the v4 `fpga_codec_v4.rs`) are `serialport`-free and do not depend on the transport; transport (`fpga_bridge.rs`) depends on codecs + `serialport` and drives v3/dense only. Host codecs are **example layouts with golden-byte evidence**, not reconfiguration of FPGA firmware. v4 has no matching pinned silicon-hdl firmware yet.
 - **Compatibility profiles**: the silicon-hdl v3 profile pins one silicon-hdl revision (`d45163f`) and fixed dimensions; it is not a general silicon-hdl compatibility claim. Custom contracts let downstream HDL define their own ids and files without inheriting Spikenaut or silicon-hdl metadata.
-- **Metrics** (`fpga_metrics.rs`) parse report text only; they do not run synthesis.
+- **Metrics** (`fpga_metrics.rs`) parse report text only; they do not run synthesis. Loaders take `AsRef<Path>`; `load_from_impl_run` replaces the removed Eagle-Lander `load_from_project()` (#122).
 - Only dense row-major flattening is implemented (`MatrixFlattening`); other layouts are rejected (`ExportError::UnsupportedFlattening`).
 
 ## Forbidden
@@ -46,4 +46,4 @@ Canonical doc: [`docs/boundary-matrix.md`](https://github.com/rmems/silicon-brid
 
 ---
 
-*Last updated: October 14, 2026 · main tip `09b6278` (0.3.1 candidate) · Wiki Keeper (Grok Bot)*
+*Last updated: October 15, 2026 · main tip `710417f` (0.3.1 candidate) · Wiki Keeper (Grok Bot)*

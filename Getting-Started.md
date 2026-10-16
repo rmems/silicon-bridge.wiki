@@ -19,7 +19,7 @@ silicon-bridge = "0.3.0"
 # Optional UART I/O (pulls in `serialport`; libudev needed on Linux to enumerate):
 # silicon-bridge = { git = "https://github.com/rmems/silicon-bridge", features = ["uart"] }
 
-# Optional NIR type interop (main only; re-exports nir-rs = 0.4.4 as silicon_bridge::nir):
+# Optional NIR type interop (main only; re-exports nir-rs = 0.4.5 as silicon_bridge::nir):
 # silicon-bridge = { git = "https://github.com/rmems/silicon-bridge", features = ["nir"] }
 ```
 
@@ -111,4 +111,4 @@ cargo doc --no-deps --features uart # docs.rs-equivalent (RUSTDOCFLAGS=-D warnin
 
 ---
 
-*Last updated: October 14, 2026 · main tip `09b6278` (0.3.1 candidate) · Wiki Keeper (Grok Bot)*
+*Last updated: October 15, 2026 · main tip `710417f` (0.3.1 candidate) · Wiki Keeper (Grok Bot)*
