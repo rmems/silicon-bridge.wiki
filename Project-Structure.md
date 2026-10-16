@@ -39,7 +39,7 @@ silicon-bridge/
 │   └── golden/                 # generic_4x6, spikenaut_16, uart (+ uart/v4), hdl (Icarus)
 ├── fuzz/fuzz_targets/          # chunked_frames, decode_response, encode_stimuli, q88_codecs
 ├── .github/workflows/
-│   ├── ci.yml                  # msrv 1.88.0, fmt, multi-OS test, uart, fuzz build
+│   ├── ci.yml                  # msrv 1.99.0, fmt, multi-OS test, uart, fuzz build
 │   ├── quality.yml             # LCOV → Codecov / Qlty / Codacy
 │   └── project-hardware.yml    # issue sync to the rmems Hardware project board
 ├── .kiro/specs/hardware-publish-gate/  # design/requirements/tasks behind #95
@@ -84,4 +84,4 @@ Four named profiles: `dev` (fast iteration), `test` (`opt-level 1`, inherits dev
 
 ---
 
-*Last updated: October 15, 2026 · main tip `710417f` (0.3.1 candidate) · Wiki Keeper (Grok Bot)*
+*Last updated: October 15, 2026 · main tip `1bbb460` (0.3.1 candidate) · Wiki Keeper (Grok Bot)*

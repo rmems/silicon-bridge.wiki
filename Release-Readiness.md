@@ -20,7 +20,7 @@ Canonical checklist: [`docs/release-readiness.md`](https://github.com/rmems/sili
 ## Checklist outline
 
 1. **Choose the version from registry state**: fetch `https://crates.io/api/v1/crates/silicon-bridge`, pick the next unoccupied semver, set it on the exact candidate commit, and rewrite README + crate rustdoc install lines on that same commit (tarballs and docs.rs builds are immutable).
-2. **Supported Rust**: MSRV `1.88.0` enforced by the CI `msrv` job; `nir` feature validated on stable only (`nir-rs = 0.4.5` has a higher MSRV).
+2. **Supported Rust**: MSRV `1.99.0` (raised from 1.88.0 in #123) enforced by the CI `msrv` job; build and test default features on 1.99.0 or newer; `nir` feature validated on stable only (`nir-rs = 0.4.5` has a higher MSRV).
 3. **License and package contents**: both licenses ship; review the `include` allow-list; `cargo package --list` must not list `.github/`, `AGENTS.md`, or secrets.
 4. **Checks on the candidate commit**: fmt, clippy, `cargo test`, `cargo check --features nir`, `uart` check/test, rustdoc `-D warnings`, the three offline examples, `cargo package --list`, `cargo publish --dry-run`. No FPGA flashing or UART stimuli here.
 5. **Hardware-evidence gate** (below).
@@ -68,4 +68,4 @@ The script refuses to run with uncommitted changes under `Cargo.toml`, `Cargo.lo
 
 ---
 
-*Last updated: October 15, 2026 · main tip `710417f` (0.3.1 candidate) · Wiki Keeper (Grok Bot)*
+*Last updated: October 15, 2026 · main tip `1bbb460` (0.3.1 candidate) · Wiki Keeper (Grok Bot)*

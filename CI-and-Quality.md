@@ -8,15 +8,15 @@ Two workflows run on every `push` to `main` and every `pull_request`. There is *
 
 | Job | Runs on | Steps |
 |-----|---------|-------|
-| **msrv** (1.88.0) | ubuntu-latest | Toolchain pinned to `1.88.0` and verified with `rustc --version`; `libudev-dev`; `cargo check --all-targets`, `cargo test`, then the same with `--features uart`. **No `nir`** (#97) |
+| **msrv** (1.99.0) | ubuntu-latest | Toolchain pinned to `1.99.0` and verified with `rustc --version`; `libudev-dev`; `cargo check --all-targets`, `cargo test`, then the same with `--features uart`. **No `nir`** (#97) |
 | **fmt** | ubuntu-latest | `cargo fmt --check` + the fuzz manifest |
 | **test** | ubuntu, macOS, **Windows** (`fail-fast: false`) | Default features: clippy `-D warnings`, build, `cargo test` |
 | **uart** | ubuntu-latest | `libudev-dev`, then **all features** (incl. `nir`): clippy, `cargo check --features uart`, `cargo test --all-features`, `cargo test --all-features --examples`, `cargo doc --no-deps --features uart` with `RUSTDOCFLAGS=-D warnings` |
 | **fuzz-build** | ubuntu-latest (nightly) | `cargo +nightly fuzz build --dev --sanitizer none`: compile only |
 
-### MSRV policy (#97)
+### MSRV policy (#97, #123)
 
-`rust-version = "1.88.0"` is a language floor (edition 2024 + `if`/`let` chains), not a "track latest stable" pin. The dedicated `msrv` job keeps it from drifting. The moving `stable` lane is separate. The optional `nir` feature is excluded from the MSRV job because `nir-rs` declares a higher MSRV; it is validated on stable only. Raising MSRV needs an explicit decision plus `Cargo.toml`, README, `docs/release-readiness.md`, and a CHANGELOG **Changed** entry.
+`rust-version = "1.99.0"` (stable as of 2026-10-01), raised from 1.88.0 by explicit decision in #123. No code needs it: the language features in use (edition 2024 + `if`/`let` chains) only need 1.88.0, and the dependency graph alone would build on 1.85.0. Consumers on older toolchains must stay on 0.3.0. The dedicated `msrv` job keeps it from drifting. The moving `stable` lane is separate. The optional `nir` feature is excluded from the MSRV job because `nir-rs` declares a higher MSRV; it is validated on stable only. Raising MSRV needs an explicit decision plus `Cargo.toml`, README, `docs/release-readiness.md`, and a CHANGELOG **Changed** entry.
 
 ## `quality.yml` (#89)
 
@@ -32,7 +32,7 @@ Two workflows run on every `push` to `main` and every `pull_request`. There is *
 - `project-hardware.yml` syncs open/closed issues to the **rmems** Hardware project board and fails soft without a token.
 - Dependabot covers **cargo** and **GitHub Actions** (grouped). Recent bumps: `nir-rs` `=0.4.5` (#117), `sha2` 0.11, codecov-action, `taiki-e/install-action`, `dtolnay/rust-toolchain`.
 - **DeepSource** analyzers: `rust` and `secrets` (`.deepsource.toml`). **Codacy** keeps repo exclusions in `.codacy.yml` (`AGENTS.md`, `REVIEW.md`, `CHANGELOG.md`).
-- Repo tooling, not crate features: `.coderabbit.yaml` (CodeRabbit "chill" auto-review with Rust path instructions: MSRV lane, `nir` exception, no `unsafe`, `uart` gating), `.agents/setup` (Amp orb setup script: apt deps, Rust stable + 1.88.0, `cargo check --all-targets --all-features`), `CLAUDE.md` loaded from `AGENTS.md`.
+- Repo tooling, not crate features: `.coderabbit.yaml` (CodeRabbit "chill" auto-review with Rust path instructions: MSRV lane, `nir` exception, no `unsafe`, `uart` gating), `.agents/setup` (Amp orb setup script: apt deps, Rust stable + 1.99.0, `cargo check --all-targets --all-features`), `CLAUDE.md` loaded from `AGENTS.md`.
 
 ## Quality bar
 
@@ -58,4 +58,4 @@ cargo check --features nir
 
 ---
 
-*Last updated: October 15, 2026 · main tip `710417f` (0.3.1 candidate) · Wiki Keeper (Grok Bot)*
+*Last updated: October 15, 2026 · main tip `1bbb460` (0.3.1 candidate) · Wiki Keeper (Grok Bot)*

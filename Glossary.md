@@ -19,7 +19,7 @@
 | **Custom contract** | `ExportContract::custom`: caller-owned profile id, schema, files, `ReadoutContract` |
 | **Activity latch** | `FpgaBridge::is_active`; cleared by a failed `ping`, restored by a successful `recover` (#94) |
 | **Hardware gate** | Recorded Basys 3 UART host session in `docs/hardware-smoke-note.md` required before publishing 0.3.1 (#84) |
-| **MSRV** | Minimum supported Rust version, `1.88.0`, enforced by the CI `msrv` job |
+| **MSRV** | Minimum supported Rust version, `1.99.0` (raised from 1.88.0 in #123), enforced by the CI `msrv` job |
 | **Codec / transport split** | `fpga_codec` (serialport-free frame layouts) vs `fpga_bridge` (`serialport` I/O, `uart` feature) |
 | **Spikenaut-v2** | Historical export format version string; kept for compatibility (`spikenaut-v2-legacy`) |
 | **target_latency_us** | Declared (never measured) design budget in metadata; 35.0 only on the legacy path |
@@ -35,4 +35,4 @@
 
 ---
 
-*Last updated: October 15, 2026 · main tip `710417f` (0.3.1 candidate) · Wiki Keeper (Grok Bot)*
+*Last updated: October 15, 2026 · main tip `1bbb460` (0.3.1 candidate) · Wiki Keeper (Grok Bot)*

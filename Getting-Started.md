@@ -23,7 +23,7 @@ silicon-bridge = "0.3.0"
 # silicon-bridge = { git = "https://github.com/rmems/silicon-bridge", features = ["nir"] }
 ```
 
-Needs Rust ≥ 1.88.0 (edition 2024 + `if`/`let` chains), enforced by a CI MSRV job. The `nir` feature needs a newer toolchain because `nir-rs` declares a higher MSRV.
+Needs Rust ≥ 1.99.0, enforced by a CI MSRV job. The floor was raised from 1.88.0 by explicit decision (#123); the code itself only needs 1.88.0 (edition 2024 + `if`/`let` chains), so older toolchains must stay on 0.3.0. The `nir` feature needs a newer toolchain because `nir-rs` declares a higher MSRV.
 
 > [!NOTE]
 > The in-repo README and crate rustdoc on `main` still say "not published on crates.io". The registry disagrees for 0.3.0 (see [Release Readiness](Release-Readiness)). Code-level APIs on this wiki follow `main`.
@@ -111,4 +111,4 @@ cargo doc --no-deps --features uart # docs.rs-equivalent (RUSTDOCFLAGS=-D warnin
 
 ---
 
-*Last updated: October 15, 2026 · main tip `710417f` (0.3.1 candidate) · Wiki Keeper (Grok Bot)*
+*Last updated: October 15, 2026 · main tip `1bbb460` (0.3.1 candidate) · Wiki Keeper (Grok Bot)*
