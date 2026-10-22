@@ -10,14 +10,15 @@
 |--|--|
 | **Version (main)** | **0.3.1** candidate (`Cargo.toml`), **not published** |
 | **crates.io** | **0.3.0** is live (published 2026-09-17 12:16 PM CT from `bf5b20d`); [crates.io](https://crates.io/crates/silicon-bridge) · [docs.rs](https://docs.rs/silicon-bridge/0.3.0) |
-| **Tip (main)** | `1bbb460` |
+| **Tip (main)** | `72e2381` (#124) |
 | **MSRV** | 1.99.0 (raised from 1.88.0 in #123; enforced by a dedicated CI job) · **Edition** 2024 |
 | **Features** | default: none · `uart` (`serialport` 4.3) · `nir` (`nir-rs = 0.4.5`) |
 | **License** | MIT OR Apache-2.0 |
 | **Repo** | https://github.com/rmems/silicon-bridge |
 
 > [!IMPORTANT]
-> **Wiki refreshed to main @ `1bbb460` (0.3.1 candidate).** Everything below that is newer than `bf5b20d` is **on `main` only**, not in the crates.io 0.3.0 tarball. Code always wins over DeepWiki/Notion.
+> **Wiki refreshed to main @ `72e2381` (0.3.1 candidate).** Everything below that is newer than `bf5b20d` is **on `main` only**, not in the crates.io 0.3.0 tarball. Code always wins over DeepWiki/Notion.
+> - **Docs match the registry (#124)** — README, crate rustdoc, `docs/consumer.md`, and `docs/release-readiness.md` now say 0.3.0 is on crates.io/docs.rs and 0.3.1 is the unpublished candidate, rustdoc states MSRV 1.99.0 (was a stale 1.88.0), and the README CI table lists the `msrv` job and the `--examples` test step. No code change. See [Release Readiness](Release-Readiness).
 > - **FPGA metrics loaders (#122 / #105)** — `FpgaMetrics::load_from_project()` is **removed**. Use `load_from_impl_run(impl_dir, top_module)` (any Vivado impl run + top name) or `load_from_reports` / `load_from_path` with `impl AsRef<Path>` (Path/PathBuf, including non-UTF-8 on Linux). See [FPGA Metrics](FPGA-Metrics).
 > - **Deps (#117)** — optional `nir` feature pins `nir-rs = 0.4.5` (was `=0.4.4`); still re-exported as `silicon_bridge::nir`.
 > - **UART v4 codec (#96)** — new public module `fpga_codec_v4`: an opt-in, host-only frame with version byte `0x04`, a payload length, a caller-chosen `u32` request id, and a CRC-16/CCITT-FALSE trailer (`encode_request_v4` / `decode_response_v4`). **Not compatible with current Basys 3 SiliconBridge v3.0 firmware**, and `FpgaBridge` does not use it. See [UART Bridge](UART-Bridge).
@@ -88,4 +89,4 @@ Dual-licensed under MIT or Apache-2.0 at your option.
 
 ---
 
-*Last updated: October 15, 2026 · main tip `1bbb460` (0.3.1 candidate) · crates.io 0.3.0 = `bf5b20d` · Wiki Keeper (Grok Bot)*
+*Last updated: October 22, 2026 · main tip `72e2381` (0.3.1 candidate) · crates.io 0.3.0 = `bf5b20d` · Wiki Keeper (Grok Bot)*

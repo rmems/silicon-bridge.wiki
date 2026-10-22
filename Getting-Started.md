@@ -11,7 +11,7 @@
 # Registry release (no v4 codec / custom contracts / silicon_hdl_v3 / nir):
 silicon-bridge = "0.3.0"
 
-# Current main (0.3.1 candidate), as the in-repo README recommends:
+# Current main (0.3.1 candidate): git or path, as the README says for unreleased main:
 # silicon-bridge = { git = "https://github.com/rmems/silicon-bridge" }
 # silicon-bridge = { git = "https://github.com/rmems/silicon-bridge", rev = "<commit>" }
 # silicon-bridge = { path = "../silicon-bridge" }
@@ -26,7 +26,7 @@ silicon-bridge = "0.3.0"
 Needs Rust ≥ 1.99.0, enforced by a CI MSRV job. The floor was raised from 1.88.0 by explicit decision (#123); the code itself only needs 1.88.0 (edition 2024 + `if`/`let` chains), so older toolchains must stay on 0.3.0. The `nir` feature needs a newer toolchain because `nir-rs` declares a higher MSRV.
 
 > [!NOTE]
-> The in-repo README and crate rustdoc on `main` still say "not published on crates.io". The registry disagrees for 0.3.0 (see [Release Readiness](Release-Readiness)). Code-level APIs on this wiki follow `main`.
+> README, crate rustdoc (`src/lib.rs`), and `docs/consumer.md` on `main` match the registry since #124 (`72e2381`): 0.3.0 is the only crates.io version (it declares `rust-version` 1.88.0), and 0.3.1 is the unpublished candidate. `"0.3.0"` is a caret requirement, so once 0.3.1 is published it will also accept 0.3.1, which needs Rust 1.99.0; on an older toolchain pin `"=0.3.0"`. Code-level APIs on this wiki follow `main`.
 
 ## Export parameters (generic path first)
 
@@ -111,4 +111,4 @@ cargo doc --no-deps --features uart # docs.rs-equivalent (RUSTDOCFLAGS=-D warnin
 
 ---
 
-*Last updated: October 15, 2026 · main tip `1bbb460` (0.3.1 candidate) · Wiki Keeper (Grok Bot)*
+*Last updated: October 22, 2026 · main tip `72e2381` (0.3.1 candidate) · Wiki Keeper (Grok Bot)*

@@ -2,7 +2,7 @@
 
 ![Wiki hero](assets/hero-16x9.jpg)
 
-Wiki map for **rmems/silicon-bridge**, grounded in `main` @ `710417f` (`Cargo.toml` 0.3.1, unpublished candidate). crates.io serves **0.3.0**, built from `bf5b20d`.
+Wiki map for **rmems/silicon-bridge**, grounded in `main` @ `72e2381` (`Cargo.toml` 0.3.1, unpublished candidate). crates.io serves **0.3.0**, built from `bf5b20d`.
 
 silicon-bridge is a host-side **deployment** layer for SNN-on-FPGA work: trained floats in, signed Q8.8 `.mem` images and a Vivado-readable manifest out. It also has an optional blocking UART bridge for live stimulus/spike exchange, a host-only integrity-bearing UART v4 codec, and a timing-report parser for CI gating. The default export path (`generic-dense-q88`) carries no project branding, no declared timing, and no stdout. Spikenaut-v2 writers, the pinned silicon-hdl v3 profile, and caller-defined contracts are explicit opt-ins.
 
@@ -34,4 +34,4 @@ silicon-bridge is a host-side **deployment** layer for SNN-on-FPGA work: trained
 
 ---
 
-*Last updated: October 15, 2026 · main tip `710417f` (0.3.1 candidate) · Wiki Keeper (Grok Bot)*
+*Last updated: October 22, 2026 · main tip `72e2381` (0.3.1 candidate) · Wiki Keeper (Grok Bot)*

@@ -6,12 +6,13 @@ Canonical checklist: [`docs/release-readiness.md`](https://github.com/rmems/sili
 
 ## Registry state vs. the tree
 
-| Source | What it says (checked 2026-10-14) |
+| Source | What it says (checked 2026-10-22) |
 |---|---|
-| crates.io API | **0.3.0** published 2026-09-17 12:16 PM CT by `rmems`; its `.cargo_vcs_info.json` points at `bf5b20d`. docs.rs serves 0.3.0 |
+| crates.io API | **0.3.0** only, published 2026-09-17 12:16 PM CT by `rmems`, not yanked, `rust_version` 1.88.0; its `.cargo_vcs_info.json` points at `bf5b20d`. docs.rs serves 0.3.0 |
 | GitHub | Tag and Release `v0.3.0` exist |
 | `Cargo.toml` on `main` | `version = "0.3.1"`, the **unpublished** candidate |
-| README / `src/lib.rs` rustdoc / `docs/release-readiness.md` on `main` | Still say the crate is **not** on crates.io/docs.rs and show git/path installs. That no longer matches the registry for 0.3.0 |
+| README / `src/lib.rs` rustdoc / `docs/consumer.md` / `docs/release-readiness.md` on `main` | Corrected in #124 (`72e2381`): 0.3.0 is the live registry release (`silicon-bridge = "0.3.0"`, no `nir`, none of the unreleased changes), 0.3.1 is the unpublished candidate, git/path for unreleased `main`. The README badge is now the live crates.io version badge. `docs/release-readiness.md` records the registry check of 2026-10-20 |
+| `CHANGELOG.md` | The 0.3.0 entry keeps its packaging-time "registry returned 404" text, with a *Publication update* note (#124) that 0.3.0 was published 2026-09-17 ahead of the #84 hardware gate |
 | Issue [#84](https://github.com/rmems/silicon-bridge/issues/84) | Open ("Prove silicon-bridge on Digilent Basys 3 before crates.io 0.3.0") |
 
 > [!NOTE]
@@ -19,7 +20,7 @@ Canonical checklist: [`docs/release-readiness.md`](https://github.com/rmems/sili
 
 ## Checklist outline
 
-1. **Choose the version from registry state**: fetch `https://crates.io/api/v1/crates/silicon-bridge`, pick the next unoccupied semver, set it on the exact candidate commit, and rewrite README + crate rustdoc install lines on that same commit (tarballs and docs.rs builds are immutable).
+1. **Choose the version from registry state**: fetch `https://crates.io/api/v1/crates/silicon-bridge`, pick the next unoccupied semver, set it on the exact candidate commit, and on that same commit rewrite README, crate rustdoc, and `docs/consumer.md` to `silicon-bridge = "0.3.1"` and update the registry paragraph in `docs/release-readiness.md` (both docs ship in the tarball; tarballs and docs.rs builds are immutable).
 2. **Supported Rust**: MSRV `1.99.0` (raised from 1.88.0 in #123) enforced by the CI `msrv` job; build and test default features on 1.99.0 or newer; `nir` feature validated on stable only (`nir-rs = 0.4.5` has a higher MSRV).
 3. **License and package contents**: both licenses ship; review the `include` allow-list; `cargo package --list` must not list `.github/`, `AGENTS.md`, or secrets.
 4. **Checks on the candidate commit**: fmt, clippy, `cargo test`, `cargo check --features nir`, `uart` check/test, rustdoc `-D warnings`, the three offline examples, `cargo package --list`, `cargo publish --dry-run`. No FPGA flashing or UART stimuli here.
@@ -37,7 +38,7 @@ Before the authorized publish of the 0.3.1 candidate, **all** must hold:
 3. The note's Status line and the "Host-session evidence" row in `docs/consumer.md` agree with the result.
 4. A maintainer records explicit go-ahead in the note.
 
-**Current status at `710417f`: "not yet recorded."** No silicon-bridge UART host session is on file.
+**Current status at `72e2381`: "not yet recorded."** No silicon-bridge UART host session is on file.
 
 ### Evidence chain
 
@@ -68,4 +69,4 @@ The script refuses to run with uncommitted changes under `Cargo.toml`, `Cargo.lo
 
 ---
 
-*Last updated: October 15, 2026 · main tip `1bbb460` (0.3.1 candidate) · Wiki Keeper (Grok Bot)*
+*Last updated: October 22, 2026 · main tip `72e2381` (0.3.1 candidate) · Wiki Keeper (Grok Bot)*
