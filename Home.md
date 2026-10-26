@@ -89,4 +89,4 @@ Dual-licensed under MIT or Apache-2.0 at your option.
 
 ---
 
-*Last updated: October 22, 2026 · main tip `72e2381` (0.3.1 candidate) · crates.io 0.3.0 = `bf5b20d` · Wiki Keeper (Grok Bot)*
+*Last updated: October 26, 2026 · main tip `41497d7` (0.3.1 candidate) · crates.io 0.3.0 = `bf5b20d` · Wiki Keeper (Grok Bot)*

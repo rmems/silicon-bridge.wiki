@@ -109,6 +109,10 @@ cargo doc --no-deps --features uart # docs.rs-equivalent (RUSTDOCFLAGS=-D warnin
 - [UART Bridge](UART-Bridge)
 - [FPGA Metrics](FPGA-Metrics)
 
+## Contributing
+
+[#126](https://github.com/rmems/silicon-bridge/pull/126) (`41497d7`) added `CONTRIBUTING.md` (MSRV 1.99.0, the CI jobs including `cargo clippy --all-targets` and `cargo test --all-features --examples`, UART system packages, fuzz and coverage tooling), `SECURITY.md` (reports go through GitHub private vulnerability reporting once an admin enables it), bug and feature issue forms, a pull request template asking for a Closes/Refs link plus the Linear key, and `CODEOWNERS`.
+
 ---
 
-*Last updated: October 22, 2026 · main tip `72e2381` (0.3.1 candidate) · Wiki Keeper (Grok Bot)*
+*Last updated: October 26, 2026 · main tip `41497d7` (0.3.1 candidate) · Wiki Keeper (Grok Bot)*
