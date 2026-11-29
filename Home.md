@@ -1,6 +1,8 @@
 # silicon-bridge
 
-![Banner](images/banner.jpg)
+![A small bridge made of circuit traces joins numeric tiles to a generic FPGA board with clean lookup cells](assets/wiki-cover.png)
+
+*Wiki cover illustration by Codex (OpenAI).*
 
 [![DeepWiki](https://deepwiki.com/badge.svg)](https://app.devin.ai/org/your-organization-d33af45a/wiki/rmems/silicon-bridge?branch=main)
 
