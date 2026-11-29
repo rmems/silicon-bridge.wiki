@@ -16,7 +16,7 @@ Two workflows run on every `push` to `main` and every `pull_request`. There is *
 
 ### MSRV policy (#97, #123)
 
-`rust-version = "1.99.0"` (stable as of 2026-10-01), raised from 1.88.0 by explicit decision in #123. No code needs it: the language features in use (edition 2024 + `if`/`let` chains) only need 1.88.0, and the dependency graph alone would build on 1.85.0. Consumers on older toolchains must stay on 0.3.0. The dedicated `msrv` job keeps it from drifting. The moving `stable` lane is separate. The optional `nir` feature is excluded from the MSRV job because `nir-rs` declares a higher MSRV; it is validated on stable only. Raising MSRV needs an explicit decision plus `Cargo.toml`, README, `docs/release-readiness.md`, and a CHANGELOG **Changed** entry.
+The crate declares Rust 1.88.0. The repository toolchain pins 1.99.0 for development. The optional `nir` feature has a separate dependency toolchain requirement.
 
 ## `quality.yml` (#89)
 
@@ -57,5 +57,3 @@ cargo check --features nir
 - [Release Readiness](Release-Readiness)
 
 ---
-
-*Last updated: October 22, 2026 · main tip `72e2381` (0.3.1 candidate) · Wiki Keeper (Grok Bot)*

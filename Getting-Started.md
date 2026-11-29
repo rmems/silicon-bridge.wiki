@@ -4,29 +4,14 @@
 
 ## Install
 
-**crates.io 0.3.0** is live (published 2026-09-17, built from `bf5b20d`). **`main` is the unpublished 0.3.1 candidate** with newer APIs (silicon-hdl v3 profile, custom contracts, `nir` feature, UART v4 codec, ping-latch recovery). Pick by what you need:
+Use the [published 0.4.0 crate](https://crates.io/crates/silicon-bridge/0.4.0) for released APIs.
 
 ```toml
 [dependencies]
-# Registry release (no v4 codec / custom contracts / silicon_hdl_v3 / nir):
-silicon-bridge = "0.3.0"
-
-# Current main (0.3.1 candidate): git or path, as the README says for unreleased main:
-# silicon-bridge = { git = "https://github.com/rmems/silicon-bridge" }
-# silicon-bridge = { git = "https://github.com/rmems/silicon-bridge", rev = "<commit>" }
-# silicon-bridge = { path = "../silicon-bridge" }
-
-# Optional UART I/O (pulls in `serialport`; libudev needed on Linux to enumerate):
-# silicon-bridge = { git = "https://github.com/rmems/silicon-bridge", features = ["uart"] }
-
-# Optional NIR type interop (main only; re-exports nir-rs = 0.4.5 as silicon_bridge::nir):
-# silicon-bridge = { git = "https://github.com/rmems/silicon-bridge", features = ["nir"] }
+silicon-bridge = "0.4.0"
 ```
 
-Needs Rust ≥ 1.99.0, enforced by a CI MSRV job. The floor was raised from 1.88.0 by explicit decision (#123); the code itself only needs 1.88.0 (edition 2024 + `if`/`let` chains), so older toolchains must stay on 0.3.0. The `nir` feature needs a newer toolchain because `nir-rs` declares a higher MSRV.
-
-> [!NOTE]
-> README, crate rustdoc (`src/lib.rs`), and `docs/consumer.md` on `main` match the registry since #124 (`72e2381`): 0.3.0 is the only crates.io version (it declares `rust-version` 1.88.0), and 0.3.1 is the unpublished candidate. `"0.3.0"` is a caret requirement, so once 0.3.1 is published it will also accept 0.3.1, which needs Rust 1.99.0; on an older toolchain pin `"=0.3.0"`. Code-level APIs on this wiki follow `main`.
+Enable `uart` for serial I/O or `nir` for NIR interop. The manifest declares Rust 1.88.0. The optional NIR dependency can require a newer compiler. To use the AER route export or newer UART readback described on the main branch, pin the [reviewed Git revision](https://github.com/rmems/silicon-bridge/tree/b0cdcf8776dbe98fcb1519185edddbc4ce74fb5e).
 
 ## Export parameters (generic path first)
 
@@ -114,5 +99,3 @@ cargo doc --no-deps --features uart # docs.rs-equivalent (RUSTDOCFLAGS=-D warnin
 [#126](https://github.com/rmems/silicon-bridge/pull/126) (`41497d7`) added `CONTRIBUTING.md` (MSRV 1.99.0, the CI jobs including `cargo clippy --all-targets` and `cargo test --all-features --examples`, UART system packages, fuzz and coverage tooling), `SECURITY.md` (reports go through GitHub private vulnerability reporting once an admin enables it), bug and feature issue forms, a pull request template asking for a Closes/Refs link plus the Linear key, and `CODEOWNERS`.
 
 ---
-
-*Last updated: October 26, 2026 · main tip `41497d7` (0.3.1 candidate) · Wiki Keeper (Grok Bot)*

@@ -92,4 +92,8 @@ let (params, report) = exporter.try_export_with_report()?; // SaturationReport w
 
 ---
 
-*Last updated: October 22, 2026 · main tip `72e2381` (0.3.1 candidate) · Wiki Keeper (Grok Bot)*
+## Published release and newer AER export
+
+The published crate is `silicon-bridge` 0.4.0 and declares Rust 1.88.0. The repository's 0.4.0 manifest also includes newer work beyond the release tag: the `aer-route-v1` profile emits a sixteen-entry routing image and records per-file SHA-256 hashes with the profile metadata. NIR export can derive canonical input-order routing or accept an explicit hardware plan. The host side adds `0xA6` RAM readback and a recorded telemetry-log replay example. Use the versioned docs for released APIs and the pinned main source for later additions.
+
+[docs/consumer.md](https://github.com/rmems/silicon-bridge/blob/b0cdcf8776dbe98fcb1519185edddbc4ce74fb5e/docs/consumer.md) | [docs/aer-route-v1.md](https://github.com/rmems/silicon-bridge/blob/b0cdcf8776dbe98fcb1519185edddbc4ce74fb5e/docs/aer-route-v1.md) | [examples/README.md](https://github.com/rmems/silicon-bridge/blob/b0cdcf8776dbe98fcb1519185edddbc4ce74fb5e/examples/README.md) | [src/fpga_bridge.rs](https://github.com/rmems/silicon-bridge/blob/b0cdcf8776dbe98fcb1519185edddbc4ce74fb5e/src/fpga_bridge.rs) | [docs/hardware-smoke-note.md](https://github.com/rmems/silicon-bridge/blob/b0cdcf8776dbe98fcb1519185edddbc4ce74fb5e/docs/hardware-smoke-note.md)

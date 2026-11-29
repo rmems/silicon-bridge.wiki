@@ -18,7 +18,7 @@
 | **silicon-hdl-v3-compatible** | Pinned reference export profile (16/16/3) that also writes `hdl_readout_neuron_major.mem` |
 | **Custom contract** | `ExportContract::custom`: caller-owned profile id, schema, files, `ReadoutContract` |
 | **Activity latch** | `FpgaBridge::is_active`; cleared by a failed `ping`, restored by a successful `recover` (#94) |
-| **Hardware gate** | Recorded Basys 3 UART host session in `docs/hardware-smoke-note.md` required before publishing 0.3.1 (#84) |
+| **Hardware gate** | Recorded Basys 3 UART host-session evidence for the published 0.4.0 release |
 | **MSRV** | Minimum supported Rust version, `1.99.0` (raised from 1.88.0 in #123), enforced by the CI `msrv` job |
 | **Codec / transport split** | `fpga_codec` (serialport-free frame layouts) vs `fpga_bridge` (`serialport` I/O, `uart` feature) |
 | **Spikenaut-v2** | Historical export format version string; kept for compatibility (`spikenaut-v2-legacy`) |
@@ -34,5 +34,3 @@
 - [Host-HDL Contract](Host-HDL-Contract)
 
 ---
-
-*Last updated: October 22, 2026 · main tip `72e2381` (0.3.1 candidate) · Wiki Keeper (Grok Bot)*
